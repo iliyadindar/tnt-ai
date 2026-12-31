@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
-import { AccessibilityInfo } from 'react-native';
+import { AccessibilityInfo, AppState, type AppStateStatus } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
@@ -19,7 +19,8 @@ const mockEngine = {
   listen: jest.fn(async () => {}),
   stop: jest.fn(async () => mockEmit({ type: 'stopped', reason: 'user' })),
   translate: jest.fn(async () => 'سلام'),
-  requestMicrophone: async () => mockEngine.permission,
+  isMicrophoneAllowed: async () => mockEngine.permission === 'granted',
+  requestMicrophone: jest.fn(async (): Promise<string> => mockEngine.permission),
   onListen: (listener: (event: ListenEvent) => void) => {
     mockEmit = listener;
     return { remove: () => {} };
@@ -108,6 +109,27 @@ test('asks for the microphone in both languages, and points to Settings once the
   await press('Allow microphone');
   expect(await button('Open Settings')).toBeOnTheScreen();
   expect(mockEngine.listen).not.toHaveBeenCalled();
+});
+
+test('coming back from Settings looks at the permission without asking again', async () => {
+  const listeners = new Set<(state: AppStateStatus) => void>();
+  jest.spyOn(AppState, 'addEventListener').mockImplementation((_, listener) => {
+    listeners.add(listener);
+    return { remove: () => listeners.delete(listener) };
+  });
+  const comeBack = () => act(async () => [...listeners].forEach((listener) => listener('active')));
+
+  mockEngine.permission = 'blocked';
+  await show(<Talk />);
+  await press('Start listening');
+  await button('Open Settings');
+  await comeBack();
+  expect(await button('Open Settings')).toBeOnTheScreen();
+
+  mockEngine.permission = 'granted';
+  await comeBack();
+  expect(await screen.findByText(/Dokun ve konuş/)).toBeOnTheScreen();
+  expect(mockEngine.requestMicrophone).toHaveBeenCalledTimes(1);
 });
 
 test('history lists what was said, and a deleted conversation can be brought back', async () => {

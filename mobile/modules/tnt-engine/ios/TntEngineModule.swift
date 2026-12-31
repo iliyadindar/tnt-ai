@@ -29,6 +29,10 @@ public final class TntEngineModule: Module {
       try orModelFailed { try Engine.shared.translate(text, from: from, to: to) }
     }.runOnQueue(.global(qos: .userInitiated))
 
+    AsyncFunction("isMicrophoneAllowed") { () -> Bool in
+      isMicrophoneAllowed()
+    }
+
     AsyncFunction("requestMicrophone") { () async -> String in
       // iOS asks once. After a no, only Settings can change it.
       await AVCaptureDevice.requestAccess(for: .audio) ? "granted" : "blocked"
@@ -51,7 +55,7 @@ public final class TntEngineModule: Module {
     if let listening, !listening.isOver {
       throw engineError("ALREADY_LISTENING", "stop() first")
     }
-    guard AVCaptureDevice.authorizationStatus(for: .audio) == .authorized else {
+    guard isMicrophoneAllowed() else {
       throw engineError("MIC_NOT_GRANTED", "the microphone is not allowed")
     }
     let conversation = try orModelFailed { try Engine.shared.listen(red, blue) }
@@ -89,6 +93,10 @@ private final class Listening {
       stopped.leave()
     }.start()
   }
+}
+
+private func isMicrophoneAllowed() -> Bool {
+  AVCaptureDevice.authorizationStatus(for: .audio) == .authorized
 }
 
 private func orModelFailed<T>(_ body: () throws -> T) throws -> T {

@@ -46,6 +46,23 @@ test('letting go during a slow opening closes it as soon as it is open', async (
   expect(last()).toMatchObject({ type: 'engine', event: { type: 'stopped' } });
 });
 
+test('Android reports the permission dialog as leaving the app, and listening still starts after it', async () => {
+  const { microphone, isOpen, opened, last } = setup();
+  microphone.start(['tr', 'fa'], 's');
+  await microphone.leave();
+  await opened();
+  expect(isOpen()).toBe(true);
+  expect(last()).toEqual({ type: 'listening' });
+});
+
+test('leaving the app closes the microphone', async () => {
+  const { microphone, isOpen, opened } = setup();
+  microphone.start(['tr', 'fa'], 's');
+  await opened();
+  await microphone.leave();
+  expect(isOpen()).toBe(false);
+});
+
 test('it can be opened again after a stop', async () => {
   const { microphone, isOpen, opened } = setup();
   microphone.start(['tr', 'fa'], 'one');

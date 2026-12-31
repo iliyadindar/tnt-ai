@@ -49,7 +49,14 @@ class TntEngineModule : Module() {
       orModelFailed { engine.translate(text, from, to) }
     }.runOnQueue(CoroutineScope(Dispatchers.Default))
 
+    AsyncFunction("isMicrophoneAllowed") { isMicrophoneAllowed }
+
     AsyncFunction("requestMicrophone") { promise: Promise ->
+      // Asking opens a system screen over the app, even when the answer is already yes.
+      if (isMicrophoneAllowed) {
+        promise.resolve("granted")
+        return@AsyncFunction
+      }
       val permissions = appContext.permissions ?: throw Exceptions.PermissionsModuleNotFound()
       permissions.askForPermissions({ result ->
         val answer = result.getValue(Manifest.permission.RECORD_AUDIO)
@@ -73,9 +80,12 @@ class TntEngineModule : Module() {
     }
   }
 
+  private val isMicrophoneAllowed
+    get() = context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+
   private fun listen(red: String, blue: String) {
     if (listening?.isOver == false) throw engineError("ALREADY_LISTENING", "stop() first")
-    if (context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+    if (!isMicrophoneAllowed) {
       throw engineError("MIC_NOT_GRANTED", "the microphone is not allowed")
     }
     val conversation = orModelFailed { engine.listen(red, blue) }

@@ -118,10 +118,10 @@ export function TalkProvider({ children }: { children: ReactNode }) {
   const blocked = mode.at === 'needsMicrophone' && mode.blocked;
   useEffect(() => {
     const subscription = AppState.addEventListener('change', async (next) => {
-      if (next === 'background') microphone.stop();
-      // Back from the Settings app. The system does not ask again when blocked, so this only reads the answer.
-      if (next === 'active' && blocked) {
-        dispatch({ type: 'microphone', permission: await engine.requestMicrophone() });
+      if (next === 'background') microphone.leave();
+      // Back from the Settings app, perhaps with the microphone allowed there.
+      if (next === 'active' && blocked && (await engine.isMicrophoneAllowed())) {
+        dispatch({ type: 'microphone', permission: 'granted' });
       }
     });
     return () => subscription.remove();

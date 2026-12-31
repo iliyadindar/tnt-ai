@@ -14,6 +14,8 @@ declare class TntEngineModule extends NativeModule<Events> {
   /** Ends the current turn and closes the microphone. Resolves after the `stopped` event. No-op when not listening. */
   stop(): Promise<void>;
   translate(text: string, from: Lang, to: Lang): Promise<string>;
+  /** Only looks, never asks. */
+  isMicrophoneAllowed(): Promise<boolean>;
   requestMicrophone(): Promise<MicPermission>;
 }
 
@@ -24,6 +26,7 @@ export const engine = {
   listen: ([red, blue]: Pair) => native.listen(red, blue),
   stop: () => native.stop(),
   translate: (text: string, from: Lang, to: Lang) => native.translate(text, from, to),
+  isMicrophoneAllowed: () => native.isMicrophoneAllowed(),
   requestMicrophone: () => native.requestMicrophone(),
   onListen: (handler: (event: ListenEvent) => void) => native.addListener('onListen', handler),
 };
