@@ -94,9 +94,9 @@ One rule: things move along the wire. Wires draw in once at launch, vibrate with
 
 Sentence case, plain verbs. The same action keeps its name everywhere: "Delete" gives "Deleted".
 
-## Where this came from
+## Sources
 
-The operator asked for tips from the Telegram channel [@Linuxor](https://t.me/Linuxor). These shaped the design:
+These posts from the Telegram channel [@Linuxor](https://t.me/Linuxor) shaped the design:
 
 - [Voice state lives at the bottom edge, and listening looks different from thinking](https://t.me/Linuxor/6158): the wires and the spark.
 - [A redesign must not break muscle memory](https://t.me/Linuxor/3944): holding the button still works.
