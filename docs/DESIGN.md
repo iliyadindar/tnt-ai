@@ -53,9 +53,10 @@ Sizes: 34 names, 48 first-run, 58 Show (shrinks to fit), 24 translation, 27 live
 ```
 
 - Before the first turn, each half greets one person in their own language: "Dokun ve konuş" on red, "بزن و حرف بزن" on blue, with one line saying what TNT does.
-- One tap starts listening. TNT splits turns by itself, so two people can talk back and forth without touching the phone. One tap stops.
-- The live turn shows its words as they arrive, in the wire's colour. When the turn ends the words settle to `soft` and the translation appears in `ink`.
+- One tap starts listening. TNT splits turns by itself, so two people can talk back and forth without touching the phone. One tap stops. Holding the button works too, as it did in version 1: it listens while held and stops on release.
+- The live turn shows its words as they arrive, in the wire's colour. When the turn ends the words settle to `soft`, a spark runs up that wire from the button to the turn while TNT translates, and the translation appears in `ink` when it arrives.
 - While listening, History and New are hidden and the stop button takes the live wire's colour. The caption under it says "Listening".
+- The button, History and New sit on solid `ground`, and the conversation ends above them. Text never scrolls behind a control.
 - Tapping a turn opens Show. Long-pressing a turn offers Copy original, Copy translation, Delete.
 - New starts a fresh conversation. The old one is already saved, so there is nothing to confirm.
 
@@ -65,7 +66,7 @@ The translation, as large as fits, on a full screen of the reader's colour. Acti
 
 ### History
 
-One row per conversation: its first words, the date, and a strip of red and blue ticks in the order people spoke. Swipe to delete, with Undo for five seconds. No "are you sure?".
+One row per conversation: its first words, the date, and a strip of red and blue ticks in the order people spoke. The date has its own column, so it never runs into Persian or Arabic text. Swipe to delete, with Undo for ten seconds. No "are you sure?".
 
 ### Language picker
 
@@ -92,3 +93,15 @@ One rule: things move along the wire. Wires draw in once at launch, vibrate with
 ## Words
 
 Sentence case, plain verbs. The same action keeps its name everywhere: "Delete" gives "Deleted".
+
+## Where this came from
+
+The operator asked for tips from the Telegram channel [@Linuxor](https://t.me/Linuxor). These shaped the design:
+
+- [Voice state lives at the bottom edge, and listening looks different from thinking](https://t.me/Linuxor/6158): the wires and the spark.
+- [A redesign must not break muscle memory](https://t.me/Linuxor/3944): holding the button still works.
+- [Floating controls leave dead space over content](https://t.me/Linuxor/3424): solid ground under the controls.
+- [Offer a timed way back instead of a dialog](https://t.me/Linuxor/3515): Undo for ten seconds.
+- [Right-to-left text collides with numbers](https://t.me/Linuxor/4083): dates in their own column.
+- [Errors must say how to fix them](https://t.me/Linuxor/3430) and [buttons must name the action](https://t.me/Linuxor/6810): the States table.
+- [Remove decoration first](https://t.me/Linuxor/7144) and [small products should not copy Liquid Glass](https://t.me/Linuxor/3443): no cards, blur or gradients.
