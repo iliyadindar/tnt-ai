@@ -1,0 +1,32 @@
+[package]
+name = "tnt-core"
+version = "2.0.0"
+edition = "2024"
+description = "TNT's engine: microphone audio in, words in the right language and their translation out"
+publish = false
+
+# scripts/build-engine.mjs asks for a cdylib (Android) or a staticlib (iOS). Listing them here would make every
+# iOS build need Apple's linker.
+[lib]
+name = "tnt_core"
+
+# No crate here has a build script or a procedural macro. Those are linked for the computer that builds, so on Windows
+# they would need Visual Studio on top of Rust and the NDK.
+[dependencies]
+offline-mt = { path = "vendor/offline-mt" }
+tinyasr = { path = "vendor/tinyasr" }
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni-sys = "=0.3.0"
+
+# Recognition without optimization is slower than speech.
+[profile.dev]
+opt-level = 3
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = "debuginfo"
+# The C and JNI layers turn a panic into an error, so it has to unwind.
+panic = "unwind"

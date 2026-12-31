@@ -1,0 +1,32 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'ai.tnt'
+version = '2.0.0'
+
+android {
+  namespace "ai.tnt.engine"
+  defaultConfig {
+    testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+  }
+  sourceSets {
+    main.assets.srcDirs += '../models'
+  }
+}
+
+dependencies {
+  androidTestImplementation 'androidx.test:runner:1.6.2'
+  androidTestImplementation 'androidx.test:rules:1.6.1'
+  androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+}
+
+// Without this the app would build, install, and fail at the first tap.
+tasks.named('preBuild') {
+  doFirst {
+    if (!file('../models/ar.tzf').exists() || !file('src/main/jniLibs/arm64-v8a/libtnt_core.so').exists()) {
+      throw new GradleException('The engine is not built. In mobile/, run: npm run engine -- android')
+    }
+  }
+}

@@ -20,6 +20,7 @@ dist/
 
 # Built from mobile/engine, fetched by scripts/fetch-models.mjs
 target/
+/mobile/modules/tnt-engine/android/build/
 /mobile/modules/tnt-engine/android/src/main/jniLibs/
 /mobile/modules/tnt-engine/ios/TntCore.xcframework/
 /mobile/modules/tnt-engine/models/

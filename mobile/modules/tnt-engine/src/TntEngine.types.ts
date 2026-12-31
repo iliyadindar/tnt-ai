@@ -24,6 +24,7 @@ export type ListenEvent =
   | { type: 'dropped'; turn: number }
   | { type: 'translated'; turn: number; text: string }
   | { type: 'translationFailed'; turn: number }
+  /** `user`: `stop` was called or the person left the app. `interrupted`: a call or another app took the microphone. */
   | { type: 'stopped'; reason: 'user' | 'interrupted' | 'failed' };
 
 /** Codes on errors thrown by the engine. */
