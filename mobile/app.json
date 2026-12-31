@@ -35,6 +35,7 @@
     "plugins": [
       "expo-router",
       ["expo-splash-screen", { "image": "./assets/images/splash.png", "backgroundColor": "#ffffff" }],
+      "./plugins/with-gradle-properties",
       "./plugins/with-offline-release",
       "./plugins/with-release-signing"
     ],
