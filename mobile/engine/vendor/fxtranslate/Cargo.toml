@@ -1,0 +1,19 @@
+[package]
+name = "fxtranslate"
+version = "0.5.1"
+edition = "2021"
+description = "Firefox Translations inference engine: fxtranslate 0.5.1 with a pure-Rust int8 kernel and no network code"
+license = "MPL-2.0"
+repository = "https://github.com/gregtatum/translations"
+publish = false
+
+[dependencies]
+memmap2 = { version = "0.9", optional = true }
+
+[features]
+default = ["lean-embed", "mmap"]
+lean-embed = []
+mmap = ["dep:memmap2"]
+threads = []
+# Declared because upstream code tests for it; the wrapper crate splits sentences itself.
+icu-segmenter = []

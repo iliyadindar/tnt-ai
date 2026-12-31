@@ -1,3 +1,0 @@
-iliyadindar.site, www.iliyadindar.site {
-    reverse_proxy backend:8080
-}

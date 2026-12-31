@@ -1,0 +1,10 @@
+[package]
+name = "offline-mt"
+version = "0.1.0"
+edition = "2021"
+description = "Offline translation between English, Turkish, Persian and Arabic with Mozilla's Firefox models"
+license = "MPL-2.0"
+publish = false
+
+[dependencies]
+fxtranslate = { path = "../fxtranslate", default-features = false, features = ["lean-embed"] }

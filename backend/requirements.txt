@@ -1,9 +1,0 @@
-fastapi
-uvicorn[standard]
-python-multipart
-pydantic
-ffmpeg-python
-argostranslate
-numpy
-faster-whisper
-requests

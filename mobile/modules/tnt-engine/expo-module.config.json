@@ -1,0 +1,5 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": { "modules": ["TntEngineModule"], "podspecPath": "TntEngine.podspec" },
+  "android": { "modules": ["ai.tnt.engine.TntEngineModule"] }
+}
