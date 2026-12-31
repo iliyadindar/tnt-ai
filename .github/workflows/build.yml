@@ -30,6 +30,19 @@ jobs:
       - run: npm ci
       - run: npx tsc --noEmit
       - run: npx jest --ci
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: mobile/engine
+      - uses: actions/cache@v6
+        with:
+          path: mobile/modules/tnt-engine/models
+          key: models-${{ hashFiles('scripts/fetch-models.mjs') }}
+      - run: node ../scripts/fetch-models.mjs
+      - name: Test the engine
+        run: cargo test --release --locked
+        working-directory: mobile/engine
+        env:
+          TNT_MODELS: ${{ github.workspace }}/mobile/modules/tnt-engine/models
 
   android:
     runs-on: ubuntu-24.04
@@ -92,6 +105,11 @@ jobs:
           key: models-${{ hashFiles('scripts/fetch-models.mjs') }}
       - run: rustup target add aarch64-apple-ios aarch64-apple-ios-sim
       - run: npm run engine -- ios
+      - name: Test the engine
+        run: cargo test --release --locked
+        working-directory: mobile/engine
+        env:
+          TNT_MODELS: ${{ github.workspace }}/mobile/modules/tnt-engine/models
       - run: npm ci
       - run: npx expo prebuild --platform ios --no-install
       - run: pod install
