@@ -1,56 +1,43 @@
 {
   "expo": {
-    "name": "speech-to-text",
+    "name": "TNT AI",
     "slug": "speech-to-text",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "orientation": "portrait",
+    "scheme": "tntai",
     "icon": "./assets/images/icon.png",
-    "scheme": "myapp",
     "userInterfaceStyle": "automatic",
-    "splash": {
-      "image": "./assets/images/splash.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
-    },
     "ios": {
-      "supportsTablet": true
+      "bundleIdentifier": "com.anonymous.speechtotext",
+      "buildNumber": "11",
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "TNT listens so it can write down and translate what is said. Audio stays on this phone.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
+      "package": "com.anonymous.speechtotext",
+      "versionCode": 11,
+      "permissions": ["android.permission.RECORD_AUDIO", "android.permission.VIBRATE"],
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ],
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
-      },
-      "versionCode": 6,
-      "permissions": [
-        "android.permission.RECORD_AUDIO",
-        "android.permission.MODIFY_AUDIO_SETTINGS"
-      ],
-      "package": "com.anonymous.speechtotext"
-    },
-    "web": {
-      "bundler": "metro",
-      "output": "static",
-      "favicon": "./assets/images/favicon.png"
+      }
     },
     "plugins": [
       "expo-router",
-      [
-        "expo-av",
-        {
-          "microphonePermission": "Allow $(PRODUCT_NAME) to access your microphone."
-        }
-      ]
+      ["expo-splash-screen", { "image": "./assets/images/splash.png", "backgroundColor": "#ffffff" }],
+      "./plugins/with-offline-release",
+      "./plugins/with-release-signing"
     ],
-    "experiments": {
-      "typedRoutes": true
-    },
-    "extra": {
-      "router": {
-        "origin": false
-      },
-      "eas": {
-        "projectId": "4ddd9cc0-be8e-40f8-9eae-c95a10812f5e"
-      }
-    }
+    "experiments": { "typedRoutes": true, "reactCompiler": true },
+    "extra": { "eas": { "projectId": "4ddd9cc0-be8e-40f8-9eae-c95a10812f5e" } }
   }
 }
