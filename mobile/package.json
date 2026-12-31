@@ -13,7 +13,8 @@
     "test": "jest"
   },
   "jest": {
-    "preset": "jest-expo"
+    "preset": "jest-expo",
+    "setupFiles": ["./jest.setup.ts"]
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",

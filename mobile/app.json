@@ -29,12 +29,32 @@
       ],
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "monochromeImage": "./assets/images/monochrome-icon.png",
+        "backgroundColor": "#E9EDF0"
       }
     },
     "plugins": [
       "expo-router",
-      ["expo-splash-screen", { "image": "./assets/images/splash.png", "backgroundColor": "#ffffff" }],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash.png",
+          "imageWidth": 288,
+          "backgroundColor": "#E9EDF0",
+          "dark": { "image": "./assets/images/splash-dark.png", "backgroundColor": "#202830" }
+        }
+      ],
+      [
+        "expo-font",
+        {
+          "fonts": [
+            "./assets/fonts/Lalezar-Regular.ttf",
+            "./assets/fonts/Vazirmatn-Regular.ttf",
+            "./assets/fonts/Vazirmatn-Medium.ttf",
+            "./assets/fonts/Vazirmatn-SemiBold.ttf"
+          ]
+        }
+      ],
       "./plugins/with-gradle-properties",
       "./plugins/with-offline-release",
       "./plugins/with-release-signing"
