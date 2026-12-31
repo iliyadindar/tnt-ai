@@ -7,6 +7,8 @@
     "start": "expo start --dev-client",
     "android": "expo run:android",
     "ios": "expo run:ios",
+    "engine": "node ../scripts/fetch-models.mjs && node ../scripts/build-engine.mjs",
+    "eas-build-pre-install": "bash ../scripts/eas-setup.sh",
     "typecheck": "tsc --noEmit",
     "test": "jest"
   },

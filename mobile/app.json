@@ -18,6 +18,7 @@
     },
     "android": {
       "package": "com.anonymous.speechtotext",
+      "allowBackup": false,
       "versionCode": 11,
       "permissions": ["android.permission.RECORD_AUDIO", "android.permission.VIBRATE"],
       "blockedPermissions": [
